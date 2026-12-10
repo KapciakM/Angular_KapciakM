@@ -1,0 +1,10 @@
+<button (click)="generate()">Losuj!</button>
+
+@if (number != null){
+  <p>Wylosowana liczba: {{number}}</p>
+  <p [style.color]="isLow ? 'green':'red'">
+    {{
+    isLow ? 'Wynik jest nie większa niż połowa maximum,' : 'Wynik jest większy niż połowa maximum'
+    }}
+  </p>
+}

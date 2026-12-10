@@ -1,0 +1,18 @@
+<h2>Lista</h2>
+
+<form (submit)="addItem($event, itemInput)">
+  <label for="new-item">Nowy element:</label>
+  <input id="new-item" #itemInput type="text" />
+  <button type="submit">Dodaj element</button>
+</form>
+
+<ul>
+  @for (item of items; track $index) {
+    <li>
+      {{ item }}
+      <a href="#" (click)="$event.preventDefault(); removeItem($index)">usuń</a>
+    </li>
+  } @empty {
+    <li>Lista jest pusta.</li>
+  }
+</ul>
