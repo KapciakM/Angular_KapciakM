@@ -1,0 +1,12 @@
+@if (location(); as location) {
+  <h2>Pogoda: {{ location.name }}</h2>
+  <dl>
+    <dt>Temperatura</dt><dd>{{ location.temperature }} °C</dd>
+    <dt>Warunki</dt><dd>{{ location.condition }}</dd>
+    <dt>Wilgotność</dt><dd>{{ location.humidity }}%</dd>
+  </dl>
+} @else {
+  <h2>Nie znaleziono lokalizacji</h2>
+  <p>Nie ma lokalizacji o takim identyfikatorze.</p>
+}
+<a routerLink="/">Wróć do listy</a>

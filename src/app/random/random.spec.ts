@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Random } from './random';
+import { RandomComponent } from './random';
 
-describe('Random', () => {
-  let component: Random;
-  let fixture: ComponentFixture<Random>;
+describe('RandomComponent', () => {
+  let component: RandomComponent;
+  let fixture: ComponentFixture<RandomComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Random],
+      imports: [RandomComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Random);
+    fixture = TestBed.createComponent(RandomComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
