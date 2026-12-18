@@ -1,12 +1,59 @@
 @if (location(); as location) {
-  <h2>Pogoda: {{ location.name }}</h2>
-  <dl>
-    <dt>Temperatura</dt><dd>{{ location.temperature }} °C</dd>
-    <dt>Warunki</dt><dd>{{ location.condition }}</dd>
-    <dt>Wilgotność</dt><dd>{{ location.humidity }}%</dd>
-  </dl>
+  <!-- WERSJA 1 -->
+<!--  <mat-card appearance="raised">-->
+<!--    <mat-card-header>-->
+<!--      <mat-icon mat-card-avatar>cloud</mat-icon>-->
+<!--      <mat-card-title>Pogoda: {{ location.name }}</mat-card-title>-->
+<!--      <mat-card-subtitle>{{ location.condition }}</mat-card-subtitle>-->
+<!--    </mat-card-header>-->
+<!--    <mat-card-content>-->
+<!--      <p>Temperatura: <strong>{{ location.temperature }} °C</strong></p>-->
+<!--      <p>Wilgotność: <strong>{{ location.humidity }}%</strong></p>-->
+<!--    </mat-card-content>-->
+<!--    <mat-card-actions>-->
+<!--      <a mat-flat-button color="primary" routerLink="/" queryParamsHandling="preserve">Wróć do listy</a>-->
+<!--    </mat-card-actions>-->
+<!--  </mat-card>-->
+
+  <!-- WERSJA 2 -->
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Pogoda: {{ location.name }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon>thermostat</mat-icon>
+          <span matListItemTitle>Temperatura</span>
+          <span matListItemLine>{{ location.temperature }} °C</span>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+        <mat-list-item>
+          <mat-icon matListItemIcon>wb_cloudy</mat-icon>
+          <span matListItemTitle>Warunki</span>
+          <span matListItemLine>{{ location.condition }}</span>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+        <mat-list-item>
+          <mat-icon matListItemIcon>water_drop</mat-icon>
+          <span matListItemTitle>Wilgotność</span>
+          <span matListItemLine>{{ location.humidity }}%</span>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-stroked-button routerLink="/" queryParamsHandling="preserve">Wróć do listy</a>
+    </mat-card-actions>
+  </mat-card>
 } @else {
-  <h2>Nie znaleziono lokalizacji</h2>
-  <p>Nie ma lokalizacji o takim identyfikatorze.</p>
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Nie znaleziono lokalizacji</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>Nie ma lokalizacji o takim identyfikatorze.</mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/" queryParamsHandling="preserve">Wróć do listy</a>
+    </mat-card-actions>
+  </mat-card>
 }
-<a routerLink="/">Wróć do listy</a>
+<a mat-button routerLink="/">Wróć do listy</a>
