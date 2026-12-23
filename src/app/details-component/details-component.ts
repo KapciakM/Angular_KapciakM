@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import {MatCardModule} from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatList, MatListItem } from '@angular/material/list';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   imports: [
@@ -16,8 +16,7 @@ import { MatList, MatListItem } from '@angular/material/list';
     MatButtonModule,
     MatIconModule,
     MatDividerModule,
-    MatList,
-    MatListItem,
+    MatListModule,
   ],
   selector: 'app-details-component',
   styleUrl: './details-component.css',
@@ -42,7 +41,7 @@ export class DetailsComponent implements OnInit {
                 data: undefined,
                 error: e.status === 404
                 ? 'Nie znaleziono lokalizacji.'
-                  : e.satatus === 400
+                  : e.status === 400
                     ? 'Niepoprawny identyfikator.'
                     : 'Błąd serwera lub brak połączenia z backendem.'
               }),

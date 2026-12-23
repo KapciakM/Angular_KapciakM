@@ -3,8 +3,8 @@ export interface LocationWeather {
   id: number;
   name: string;
   temperature: number;
-  condition: string;
   humidity: number;
+  measuredAt?: string;
 }
 
 export abstract class WeatherDataService {
