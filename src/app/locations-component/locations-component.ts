@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Location, LocationsService } from '../locations.service';
 import { MatListModule } from '@angular/material/list';
@@ -14,9 +14,13 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class LocationsComponent implements OnInit {
   private readonly locationsService = inject(LocationsService);
-  locations: Location[] = [];
+  locations = signal<Location[]>([]);
+  error = signal<string | null>(null);
 
   ngOnInit(): void {
-    this.locations = this.locationsService.getLocations();
+    this.locationsService.getLocations().subscribe({
+      next: (data) => this.locations.set(data),
+      error: () => this.error.set('Nie udało się pobrać listy lokalizacji.')
+    });
   }
 }

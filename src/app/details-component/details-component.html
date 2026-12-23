@@ -29,12 +29,6 @@
         </mat-list-item>
         <mat-divider></mat-divider>
         <mat-list-item>
-          <mat-icon matListItemIcon>wb_cloudy</mat-icon>
-          <span matListItemTitle>Warunki</span>
-          <span matListItemLine>{{ location.condition }}</span>
-        </mat-list-item>
-        <mat-divider></mat-divider>
-        <mat-list-item>
           <mat-icon matListItemIcon>water_drop</mat-icon>
           <span matListItemTitle>Wilgotność</span>
           <span matListItemLine>{{ location.humidity }}%</span>
@@ -48,12 +42,8 @@
 } @else {
   <mat-card appearance="outlined">
     <mat-card-header>
-      <mat-card-title>Nie znaleziono lokalizacji</mat-card-title>
+      <mat-card-title>{{ error() }}</mat-card-title>
     </mat-card-header>
-    <mat-card-content>Nie ma lokalizacji o takim identyfikatorze.</mat-card-content>
-    <mat-card-actions>
-      <a mat-button routerLink="/" queryParamsHandling="preserve">Wróć do listy</a>
-    </mat-card-actions>
   </mat-card>
 }
 <a mat-button routerLink="/">Wróć do listy</a>

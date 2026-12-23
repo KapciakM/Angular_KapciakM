@@ -1,3 +1,4 @@
+import { Observable } from 'rxjs';
 export interface LocationWeather {
   id: number;
   name: string;
@@ -7,5 +8,5 @@ export interface LocationWeather {
 }
 
 export abstract class WeatherDataService {
-  abstract getLocation(id: number): LocationWeather | undefined;
+  abstract getLocation(id: number): Observable<LocationWeather>;
 }

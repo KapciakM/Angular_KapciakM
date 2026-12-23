@@ -1,7 +1,7 @@
 <h2>Wybierz lokalizację</h2>
 <mat-nav-list>
-  @for (location of locations; track location.id) {
-
+  @for (location of locations(); track location.id) {
+    @if (error()) { <p>{{ error() }}</p> }.
     <!-- wersja pierwsza -->
     <a mat-list-item [routerLink]="['/details', location.id]">
       <mat-icon matListItemIcon>place</mat-icon>

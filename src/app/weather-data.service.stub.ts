@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LocationWeather, WeatherDataService } from './weather-data.service';
+import { Observable, of, throwError } from 'rxjs';
 
 @Injectable()
 export class WeatherDataServiceStub extends WeatherDataService {
@@ -9,7 +10,8 @@ export class WeatherDataServiceStub extends WeatherDataService {
     { id: 3, name: 'Kraków', temperature: 16, condition: 'Lekki deszcz', humidity: 81 },
   ];
 
-  override getLocation(id: number): LocationWeather | undefined {
-    return this.pool.find((location) => location.id === id);
+  override getLocation(id: number): Observable<LocationWeather> {
+    const found = this.pool.find((l) => l.id === id);
+    return found ? of(found) : throwError(() => ({status: 404}));
   }
 }
